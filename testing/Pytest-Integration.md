@@ -31,13 +31,23 @@ def twisted_reactor():
 @pytest.fixture(scope="module")
 def mock_server():
     users = {"admin": "pass"}
-    server_port = MockSSH.startThreadedServer(
+    # Use port 0 to let the OS assign an available port
+    server = MockSSH.startThreadedServer(
         commands,
-        port=9999,
+        port=0,
         **users
     )
-    yield server_port
-    MockSSH.stopThreadedServer(server_port)
+    yield server
+    MockSSH.stopThreadedServer(server)
+
+@pytest.fixture
+def ssh_client(mock_server):
+    ssh = paramiko.SSHClient()
+    ssh.set_missing_host_key_policy(paramiko.AutoAddPolicy())
+    # Retrieve the dynamically assigned port from the server object
+    ssh.connect("127.0.0.1", port=mock_server.getHost().port, username="admin", password="pass")
+    yield ssh
+    ssh.close()
 ```
 
 ## Native Assertions

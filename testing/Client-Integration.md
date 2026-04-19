@@ -34,8 +34,8 @@ ssh.connect(
     "127.0.0.1",
     username="admin",
     password="x",
-    port=9999,
-    allow_agent=False,     # CRITICAL
-    look_for_keys=False    # CRITICAL
+    port=server.getHost().port,  # Use the dynamically assigned port
+    allow_agent=False,           # CRITICAL
+    look_for_keys=False          # CRITICAL
 )
 ```

@@ -11,19 +11,22 @@ Unlike `runServer`, which blocks the main thread, `startThreadedServer` launches
 ```python
 import MockSSH
 
-# Start the server
-server_port = MockSSH.startThreadedServer(
+# Start the server with port 0 to use any available port
+server = MockSSH.startThreadedServer(
     commands,
     prompt="hostname>",
     interface="127.0.0.1",
-    port=9999,
+    port=0,
     **users
 )
 
-# ... run your tests ...
+# Retrieve the assigned port
+port = server.getHost().port
+
+# ... run your tests connecting to 'port' ...
 
 # Stop the server
-MockSSH.stopThreadedServer(server_port)
+MockSSH.stopThreadedServer(server)
 ```
 
 ## Reactor Lifecycle
