@@ -9,8 +9,8 @@ MockSSH is a powerful Python library and Domain Specific Language (DSL) designed
 *   **Test-Ready**: Includes a threaded server designed specifically for end-to-end unit testing.
 
 ## Navigation
-*   **[Getting Started](getting-started/Installation)**
-    *   [Installation](getting-started/Installation)
+*   **[Getting Started](getting-started/Installation.md)**
+    *   [Installation](getting-started/Installation.md)
     *   [Hello World Mock](getting-started/Hello-World)
 *   **[Core Architecture](core-architecture/Overview)**
 *   **[Defining Commands](defining-commands/Base-SSHCommand)**
