@@ -9,14 +9,14 @@ MockSSH is a powerful Python library and Domain Specific Language (DSL) designed
 *   **Test-Ready**: Includes a threaded server designed specifically for end-to-end unit testing.
 
 ## Navigation
-*   **[Getting Started](getting-started/Installation.md)**
-    *   [Installation](getting-started/Installation.md)
-    *   [Hello World Mock](getting-started/Hello-World.md)
-*   **[Core Architecture](core-architecture/Overview.md)**
-*   **[Defining Commands](defining-commands/Base-SSHCommand.md)**
-    *   [Base SSHCommand](defining-commands/Base-SSHCommand.md)
-    *   [PromptingCommand](defining-commands/PromptingCommand.md)
-    *   [ArgumentValidatingCommand](defining-commands/ArgumentValidatingCommand.md)
-*   **[Integration & Testing](testing/Threaded-Server.md)**
-*   **[The Hy DSL](hylang/LISP-on-Python.md)**
-*   **[Developer Guide](developer/Setup.md)**
+*   **[Getting Started](getting-started/Installation)**
+    *   [Installation](getting-started/Installation)
+    *   [Hello World Mock](getting-started/Hello-World)
+*   **[Core Architecture](core-architecture/Overview)**
+*   **[Defining Commands](defining-commands/Base-SSHCommand)**
+    *   [Base SSHCommand](defining-commands/Base-SSHCommand)
+    *   [PromptingCommand](defining-commands/PromptingCommand)
+    *   [ArgumentValidatingCommand](defining-commands/ArgumentValidatingCommand)
+*   **[Integration & Testing](testing/Threaded-Server)**
+*   **[The Hy DSL](hylang/LISP-on-Python)**
+*   **[Developer Guide](developer/Setup)**
