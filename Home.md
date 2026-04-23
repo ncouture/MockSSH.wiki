@@ -19,4 +19,4 @@ MockSSH is a powerful Python library and Domain Specific Language (DSL) designed
     *   [ArgumentValidatingCommand](defining-commands/ArgumentValidatingCommand.md)
 *   **[Integration & Testing](testing/Threaded-Server.md)**
 *   **[The Hy DSL](hylang/LISP-on-Python.md)**
-*   **[Developer Guide](developer/Developer-Guide.md)**
+*   **[Developer Guide](developer/Setup.md)**
