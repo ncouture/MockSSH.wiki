@@ -10,21 +10,17 @@ import MockSSH
 # Define the built-in exit command
 from MockSSH import command_exit
 
+
 def main():
     # Define users and their passwords
-    users = {'admin': 'password123'}
+    users = {"admin": "password123"}
 
     # Supported commands
     commands = [command_exit]
 
     # Start the server
-    MockSSH.runServer(
-        commands,
-        prompt="mock-shell> ",
-        interface='127.0.0.1',
-        port=2222,
-        **users
-    )
+    MockSSH.runServer(commands, prompt="mock-shell> ", interface="127.0.0.1", port=2222, **users)
+
 
 if __name__ == "__main__":
     main()

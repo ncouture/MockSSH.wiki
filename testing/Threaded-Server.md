@@ -13,11 +13,7 @@ import MockSSH
 
 # Start the server with port 0 to use any available port
 server = MockSSH.startThreadedServer(
-    commands,
-    prompt="hostname>",
-    interface="127.0.0.1",
-    port=0,
-    **users
+    commands, prompt="hostname>", interface="127.0.0.1", port=0, **users
 )
 
 # Retrieve the assigned port

@@ -8,18 +8,21 @@ It compares the provided arguments against a required list and triggers differen
 ```python
 import MockSSH
 
+
 def save_config(instance):
     instance.writeln("Configuration saved successfully.")
+
 
 def show_usage(instance):
     instance.writeln("Usage: commit force")
 
+
 # This command will only succeed if the user types 'commit force'
 commit_cmd = MockSSH.ArgumentValidatingCommand(
-    "commit",            # Base command name
-    [save_config],       # Success callbacks
-    [show_usage],        # Failure callbacks
-    "force"              # Required arguments
+    "commit",  # Base command name
+    [save_config],  # Success callbacks
+    [show_usage],  # Failure callbacks
+    "force",  # Required arguments
 )
 ```
 

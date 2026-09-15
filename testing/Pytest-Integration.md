@@ -14,6 +14,7 @@ from twisted.internet import reactor
 from threading import Thread
 import time
 
+
 @pytest.fixture(scope="session", autouse=True)
 def twisted_reactor():
     """Starts the reactor in a background thread once per session."""
@@ -21,7 +22,7 @@ def twisted_reactor():
         t = Thread(target=reactor.run, args=(False,))
         t.daemon = True
         t.start()
-        time.sleep(0.5) # Give it a moment to start
+        time.sleep(0.5)  # Give it a moment to start
     yield reactor
 ```
 
@@ -32,13 +33,10 @@ def twisted_reactor():
 def mock_server():
     users = {"admin": "pass"}
     # Use port 0 to let the OS assign an available port
-    server = MockSSH.startThreadedServer(
-        commands,
-        port=0,
-        **users
-    )
+    server = MockSSH.startThreadedServer(commands, port=0, **users)
     yield server
     MockSSH.stopThreadedServer(server)
+
 
 @pytest.fixture
 def ssh_client(mock_server):

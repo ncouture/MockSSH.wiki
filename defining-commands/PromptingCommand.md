@@ -8,12 +8,15 @@ It uses a sequence of callbacks to transition through different states of an int
 ```python
 import MockSSH
 
+
 def on_success(instance):
     instance.writeln("Access Granted.")
     instance.protocol.prompt = "admin# "
 
+
 def on_failure(instance):
     instance.writeln("Access Denied.")
+
 
 # Define the command
 secret_gate = MockSSH.PromptingCommand(
@@ -21,7 +24,7 @@ secret_gate = MockSSH.PromptingCommand(
     password="supersecret",
     prompt="Password: ",
     success_callbacks=[on_success],
-    failure_callbacks=[on_failure]
+    failure_callbacks=[on_failure],
 )
 ```
 

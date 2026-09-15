@@ -8,21 +8,22 @@ While MockSSH works with any SSH client, **Paramiko** is the most common choice 
 import paramiko
 import pytest
 
+
 def test_device_config(ssh_client):
     """
-    Assumes 'ssh_client' is a fixture that returns 
+    Assumes 'ssh_client' is a fixture that returns
     an authenticated paramiko.SSHClient instance.
     """
     channel = ssh_client.invoke_shell()
-    
+
     # Send a command
     channel.send("show version\n")
-    
+
     # Wait for and read the response
     while not channel.recv_ready():
         time.sleep(0.1)
     output = channel.recv(1024).decode("utf-8")
-    
+
     assert "MockSSH version 2.0" in output
 ```
 
@@ -35,7 +36,7 @@ ssh.connect(
     username="admin",
     password="x",
     port=server.getHost().port,  # Use the dynamically assigned port
-    allow_agent=False,           # CRITICAL
-    look_for_keys=False          # CRITICAL
+    allow_agent=False,  # CRITICAL
+    look_for_keys=False,  # CRITICAL
 )
 ```
